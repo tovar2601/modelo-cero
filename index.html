@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelo Cero · AI Innovation Hub — Instalación de placas y sensores para automatización</title>
+<meta name="description" content="Instalamos placas electrónicas y sensores para automatizar tu casa, negocio o entretenimiento: fugas de agua, vibración, juegos interactivos y cámaras ESP32-CAM. Solicita tu cotización.">
+<link rel="icon" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O9drb8kg9ottO6xyFiol5PPQgAe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#081834; --navy-800:#0B2447; --navy-700:#12356b; --blue:#1d5fd1;
+    --cyan:#22d3ee; --cyan-soft:#67e8f9; --pink:#e044b8; --pink-soft:#f08bd6;
+    --bg:#f4f8fd; --card:#ffffff; --text:#16263f; --muted:#5a6b85; --line:#e2ecf6;
+    --ok:#16a374; --warn:#d97706; --err:#e1485c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+  h1,h2,h3,h4{font-family:'Sora',system-ui,sans-serif;line-height:1.25}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  .grad-text{background:linear-gradient(92deg,#1d5fd1 0%,#22d3ee 55%,#e044b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+  .btn-primary{background:linear-gradient(92deg,#1d5fd1,#22d3ee);color:#fff;box-shadow:0 12px 28px -10px rgba(34,211,238,.55)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.15)}
+  .btn-outline{background:#fff;color:var(--navy-800);border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--cyan)}
+  .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .9rem;border-radius:999px;background:#e8f4ff;color:var(--navy-700);font-size:.82rem;font-weight:600;border:1px solid var(--line)}
+  section{padding:5.2rem 0}
+  .sec-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;border-radius:999px;background:#e7f8fb;color:#0e7c96;font-weight:600;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+  .sec-title{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:1rem 0 .9rem;color:var(--navy-800)}
+  .sec-lead{color:var(--muted);max-width:680px;font-size:1.02rem}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ===== Nav ===== */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(8,24,52,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+  .brand{display:flex;align-items:center;gap:.8rem}
+  .brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:.75rem;padding:5px}
+  .brand-name{display:flex;flex-direction:column;color:#fff}
+  .brand-name b{font-family:'Sora',sans-serif;font-size:1rem;letter-spacing:.04em}
+  .brand-name span{font-size:.66rem;color:var(--cyan-soft);letter-spacing:.18em;text-transform:uppercase}
+  .nav-links{display:flex;align-items:center;gap:1.4rem;list-style:none}
+  .nav-links a{color:#d7e5f7;font-size:.92rem;font-weight:500}
+  .nav-links a:hover{color:var(--cyan-soft)}
+  .nav-cta{padding:.55rem 1.1rem;font-size:.86rem}
+  .nav-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.25);border-radius:.6rem;color:#fff;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer}
+
+  /* ===== Hero ===== */
+  .hero{background:radial-gradient(1000px 500px at 80% -10%,rgba(34,211,238,.22),transparent 60%),radial-gradient(800px 420px at 0% 20%,rgba(224,68,184,.16),transparent 55%),linear-gradient(160deg,var(--navy-900),var(--navy-800) 60%,#0e2c5e);color:#fff;padding:5.5rem 0 4.5rem}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.25rem);font-weight:800;margin:1.2rem 0 1.1rem}
+  .hero p.lead{color:#c6d9ef;font-size:1.08rem;max-width:560px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.4rem}
+  .stat{display:flex;flex-direction:column}
+  .stat b{font-family:'Sora',sans-serif;font-size:1.7rem;color:var(--cyan-soft)}
+  .stat span{font-size:.85rem;color:#a9c2e0}
+  .hero-logo{display:flex;justify-content:center}
+  .hero-logo .logo-card{background:#ffffff;border:1px solid rgba(255,255,255,.35);border-radius:2rem;padding:2.2rem;box-shadow:0 30px 80px -30px rgba(34,211,238,.55)}
+  .hero-logo img{width:min(340px,80vw);height:auto}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+  .chips .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#d7eefb}
+
+  /* ===== Services ===== */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:1.3rem;padding:1.7rem;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -24px rgba(11,36,71,.35)}
+  .card .icon{width:52px;height:52px;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:linear-gradient(135deg,#e7f8fb,#fce9f6);margin-bottom:1.1rem}
+  .card h3{font-size:1.12rem;color:var(--navy-800);margin-bottom:.55rem}
+  .card p{color:var(--muted);font-size:.94rem}
+
+  /* ===== Sectors ===== */
+  .sectores{background:#fff}
+  .sector-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
+  .sector-card img{height:230px;width:100%;object-fit:cover}
+  .sector-body{padding:1.5rem 1.6rem 1.7rem}
+  .sector-body h3{margin-bottom:.8rem}
+  .sector-body ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+  .sector-body li{display:flex;gap:.6rem;color:var(--muted);font-size:.93rem}
+  .sector-body li::before{content:"✓";color:var(--cyan);font-weight:700}
+
+  /* ===== Projects ===== */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2.4rem}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:1.3rem;overflow:hidden;display:flex;flex-direction:column}
+  .proj-imgs{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .proj-imgs img{height:210px;width:100%;object-fit:cover}
+  .proj-imgs.single img{grid-column:1/-1;height:230px}
+  .proj-body{padding:1.5rem 1.6rem 1.8rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+  .proj-body .tag{display:inline-flex;width:fit-content;padding:.3rem .85rem;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.03em}
+  .tag-blue{background:#e7f0ff;color:#1d5fd1}
+  .tag-cyan{background:#e7f8fb;color:#0e7c96}
+  .tag-pink{background:#fdeaf7;color:#b8338f}
+  .tag-violet{background:#efe9fd;color:#6d4bd1}
+  .proj-body h3{font-size:1.18rem;color:var(--navy-800)}
+  .proj-body p{color:var(--muted);font-size:.95rem}
+  .proj-body ul{list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-top:.2rem}
+  .proj-body li{display:flex;gap:.55rem;font-size:.9rem;color:#3c4f6b}
+  .proj-body li::before{content:"•";color:var(--pink);font-weight:700}
+
+  /* ===== Camera section ===== */
+  .camara{background:linear-gradient(160deg,var(--navy-900),var(--navy-800));color:#fff}
+  .camara .sec-tag{background:rgba(34,211,238,.14);color:var(--cyan-soft)}
+  .camara .sec-lead{color:#bcd3ec}
+  .cam-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;margin-top:2.4rem;align-items:stretch}
+  .cam-side{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:1.4rem;padding:1.6rem;display:flex;flex-direction:column;gap:1.1rem}
+  .cam-side img{border-radius:1rem;height:240px;object-fit:cover;width:100%}
+  .cam-side h3{font-size:1.1rem}
+  .cam-notas{list-style:none;display:flex;flex-direction:column;gap:.65rem;font-size:.88rem;color:#c6d9ef}
+  .cam-notas li{display:flex;gap:.6rem}
+  .cam-notas li b{color:var(--cyan-soft)}
+  .cam-panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:1.4rem;padding:1.6rem;display:flex;flex-direction:column;gap:1.1rem}
+  .cam-controls{display:grid;grid-template-columns:1fr auto;gap:.9rem;align-items:end}
+  .field label{display:block;font-size:.82rem;color:#bcd3ec;margin-bottom:.35rem;font-weight:600}
+  .field input,.field select{width:100%;padding:.75rem .95rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.22);background:rgba(8,24,52,.55);color:#fff;font-size:.92rem;font-family:inherit}
+  .field input::placeholder{color:#7fa0c4}
+  .cam-buttons{display:flex;gap:.7rem;flex-wrap:wrap}
+  .status{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;font-size:.85rem;font-weight:600;width:fit-content}
+  .status .dot{width:9px;height:9px;border-radius:50%;background:#8aa2bd}
+  .status.off{background:rgba(138,162,189,.15);color:#b9cde3}
+  .status.connecting{background:rgba(34,211,238,.15);color:var(--cyan-soft)}
+  .status.connecting .dot{background:var(--cyan);animation:pulse 1.1s infinite}
+  .status.online{background:rgba(22,163,116,.18);color:#6ee7b7}
+  .status.online .dot{background:#34d399}
+  .status.error{background:rgba(225,72,92,.16);color:#fca5b1}
+  .status.error .dot{background:#f87171}
+  @keyframes pulse{50%{opacity:.35}}
+  .cam-viewer{position:relative;border-radius:1.1rem;overflow:hidden;background:#03101f;border:1px solid rgba(255,255,255,.16);aspect-ratio:16/9}
+  .cam-viewer img#camStream{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#03101f}
+  .cam-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center;padding:1.5rem;color:#c6d9ef}
+  .cam-overlay img{width:100%;height:100%;object-fit:cover;opacity:.35;position:absolute;inset:0}
+  .cam-overlay .ov-text{position:relative}
+  .cam-overlay .ov-text b{display:block;color:#fff;font-size:1.05rem;margin-bottom:.3rem}
+  .mixed-note{display:none;background:rgba(217,119,6,.14);border:1px solid rgba(217,119,6,.4);color:#fcd9a8;border-radius:.8rem;padding:.8rem 1rem;font-size:.85rem}
+  .mixed-note.show{display:block}
+
+  /* ===== Contact ===== */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.4rem;margin-top:2.4rem;align-items:start}
+  .contact-info{display:flex;flex-direction:column;gap:1.2rem}
+  .info-box{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.4rem 1.5rem}
+  .info-box h3{font-size:1.02rem;color:var(--navy-800);margin-bottom:.4rem}
+  .info-box p{color:var(--muted);font-size:.93rem}
+  form.contact{background:var(--card);border:1px solid var(--line);border-radius:1.4rem;padding:1.9rem;display:flex;flex-direction:column;gap:1.1rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  form.contact label{display:block;font-size:.85rem;font-weight:600;color:var(--navy-700);margin-bottom:.35rem}
+  form.contact input,form.contact select,form.contact textarea{width:100%;padding:.78rem .95rem;border-radius:.8rem;border:1px solid var(--line);background:#fbfdff;font-family:inherit;font-size:.93rem;color:var(--text)}
+  form.contact input:focus,form.contact select:focus,form.contact textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+  form.contact textarea{min-height:120px;resize:vertical}
+  .form-success{display:none;background:#e9f9f2;border:1px solid #b7ecd6;color:#0f7a56;border-radius:.9rem;padding:1rem 1.2rem;font-size:.93rem}
+  .form-success.show{display:block}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy-900);color:#b9cde3;padding:3rem 0 1.6rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;align-items:start}
+  .foot-brand{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+  .foot-brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:.75rem;padding:5px}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem}
+  footer a:hover{color:var(--cyan-soft)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.3rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.82rem;color:#8aa2bd}
+
+  @media (max-width:920px){
+    .hero-grid,.cam-grid,.contact-grid{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr 1fr}
+    .proj-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--navy-800);padding:1.2rem 5%;gap:1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+    .nav-links.open{display:flex}
+    .nav-toggle{display:block}
+    .grid-3{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:3.6rem 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Nav ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#inicio">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O9drb8kg9ottO6xyFiol5PPQgAe" alt="Logotipo Modelo Cero AI Innovation Hub">
+      <span class="brand-name"><b>MODELO CERO</b><span>AI Innovation Hub</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#sectores">Aplicaciones</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#camara">Cámara ESP32-CAM</a></li>
+      <li><a class="btn btn-primary nav-cta" href="#contacto"><span>Cotizar ahora</span></a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="inicio" style="padding-top:5.5rem">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="sec-tag" style="background:rgba(34,211,238,.14);color:var(--cyan-soft)">IoT · Placas · Sensores · Automatización</span>
+      <h1>Automatizamos tu <span class="grad-text">casa, negocio o entretenimiento</span> con placas y sensores electrónicos</h1>
+      <p class="lead">Instalamos y programamos placas como ESP32, Arduino y Raspberry Pi junto con sensores a la medida: alertas de fugas, monitoreo estructural, juegos interactivos y cámaras de seguridad que te notifican al instante.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contacto"><span>Solicita tu cotización</span></a>
+        <a class="btn btn-ghost" href="#proyectos"><span>Ver proyectos realizados</span></a>
+      </div>
+      <div class="chips">
+        <span class="chip">ESP32</span><span class="chip">ESP32-CAM</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span>
+        <span class="chip">Sensor de agua</span><span class="chip">Vibración</span><span class="chip">Inclinación</span><span class="chip">PIR / movimiento</span>
+        <span class="chip">Temperatura</span><span class="chip">Ultrasonido</span><span class="chip">LEDs y relés</span><span class="chip">Alertas Telegram</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>4</b><span>líneas de solución</span></div>
+        <div class="stat"><b>10+</b><span>tipos de sensor instalados</span></div>
+        <div class="stat"><b>24/7</b><span>alertas automáticas</span></div>
+        <div class="stat"><b>100%</b><span>proyectos a la medida</span></div>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <div class="logo-card">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O9drb8kg9ottO6xyFiol5PPQgAe" alt="Modelo Cero AI Innovation Hub">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section id="servicios">
+  <div class="wrap">
+    <span class="sec-tag">Nuestros servicios</span>
+    <h2 class="sec-title">Instalación de placas y sensores de principio a fin</h2>
+    <p class="sec-lead">No vendemos solo un componente: diseñamos el sistema, instalamos el hardware, lo programamos, lo conectamos a tus alertas y le damos mantenimiento.</p>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="icon">🔌</div>
+        <h3>Diseño y configuración de placas</h3>
+        <p>Configuramos ESP32, Arduino y Raspberry Pi según la tarea: control de luces, riego, accesos, medición de variables o videovigilancia.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">📡</div>
+        <h3>Instalación de sensores</h3>
+        <p>Sensores de agua, movimiento, temperatura, vibración, inclinación, ultrasonido y más, colocados donde realmente ocurre el problema.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">⚙️</div>
+        <h3>Automatización de tareas</h3>
+        <p>Luces que se encienden solas, riego programado, persianas y puertas automatizadas, conteo de personas y control de procesos repetitivos.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🔔</div>
+        <h3>Alertas por Telegram y correo</h3>
+        <p>Cuando el sensor detecta algo (fuga, vibración, movimiento) tu recibe una notificación inmediata en tu teléfono, incluso estando fuera.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">📷</div>
+        <h3>Cámaras ESP32-CAM</h3>
+        <p>Cámaras de seguridad con capturas, detección de personas y notificaciones automáticas; también cámaras para vehículo en vivo.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🛠️</div>
+        <h3>Mantenimiento y soporte</h3>
+        <p>Seguimiento posterior a la instalación, actualización de firmware, ajustes a distancia y refacciones cuando se requieran.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Sectors / examples ===== -->
+<section id="sectores" class="sectores">
+  <div class="wrap">
+    <span class="sec-tag">Ejemplos de aplicación</span>
+    <h2 class="sec-title">¿Dónde se usan estos sistemas?</h2>
+    <p class="sec-lead">Mira ejemplos de cómo sensores y placas electrónicas se aplican en el hogar, en las empresas y en proyectos de entretenimiento.</p>
+    <div class="grid-3">
+      <div class="card sector-card reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QCFpb4UVro8Mvexgz9ZlRFaYgVh" alt="Automatización de casa con sensores y luces inteligentes">
+        <div class="sector-body">
+          <h3>🏠 Casas y hogares</h3>
+          <ul>
+            <li><span>Detección de fugas de agua con alerta al teléfono</span></li>
+            <li><span>Luces y persianas automáticas por presencia</span></li>
+            <li><span>Sensores de puerta, ventana y temperatura</span></li>
+            <li><span>Riego de jardín programado y por humedad</span></li>
+            <li><span>Cámaras con aviso cuando hay movimiento</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card sector-card reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XbOIbRoCComSuAxU7felKZcZgKd" alt="Automatización en oficina y negocio con sensores de acceso y presencia">
+        <div class="sector-body">
+          <h3>🏢 Empresas y negocios</h3>
+          <ul>
+            <li><span>Control de accesos y registros de personal</span></li>
+            <li><span>Sensores de presencia para ahorrar energía</span></li>
+            <li><span>Monitoreo de vibración en estructuras y obras</span></li>
+            <li><span>Cámaras que guardan capturas y notifican</span></li>
+            <li><span>Tableros con datos de temperatura y humedad</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card sector-card reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TqLVbv3IYo1xmix9IHqlPPxMg9e" alt="Juegos interactivos y entretenimiento con LEDs y sensores">
+        <div class="sector-body">
+          <h3>🎮 Entretenimiento y juegos</h3>
+          <ul>
+            <li><span>Juegos de memoria tipo Simón con LEDs y botones</span></li>
+            <li><span>Laberintos electrónicos con sensor de inclinación</span></li>
+            <li><span>Iluminación LED reactiva para eventos y salas</span></li>
+            <li><span>Arcades y consolas hechas con placas programables</span></li>
+            <li><span>Retos interactivos para escuelas y ferias de ciencia</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Projects ===== -->
+<section id="proyectos">
+  <div class="wrap">
+    <span class="sec-tag">Proyectos realizados</span>
+    <h2 class="sec-title">Casos reales que ya hemos instalado</h2>
+    <p class="sec-lead">Estos son algunos sistemas que hemos desarrollado y entregado a clientes, con su operación y notificación funcionando.</p>
+    <div class="proj-grid">
+
+      <article class="proj reveal">
+        <div class="proj-imgs single">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KO7nb7AJio5BnwxifEPlMYwvgIg" alt="Sensor de fuga de agua con notificación en el celular">
+        </div>
+        <div class="proj-body">
+          <span class="tag tag-cyan">Hogar · Agua</span>
+          <h3>Sensores de fuga de agua con alertas por Telegram</h3>
+          <p>Instalamos sensores de agua en tuberías, cisternas y bajo fregaderos. Al detectar una fuga, el sistema envía una notificación instantánea por Telegram al cliente.</p>
+          <ul>
+            <li><span>Notificación inmediata al teléfono con el sensor activado</span></li>
+            <li><span>Evita inundaciones, daños estructurales y desperdicio</span></li>
+            <li><span>Puede enlazarse con válvulas o cortes automáticos</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-imgs single">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wvewb6IGco9D9QxXH5llFEo4gXc" alt="Sensor de vibración en edificación para alerta de derrumbe">
+        </div>
+        <div class="proj-body">
+          <span class="tag tag-blue">Empresa · Seguridad estructural</span>
+          <h3>Sistema de detección de vibraciones</h3>
+          <p>Colocamos sensores de vibración en columnas, muros y estructuras para monitorear movimientos que puedan preceder un derrumbe, un sismo o daño por obras cercanas.</p>
+          <ul>
+            <li><span>Registro de niveles de vibración en tiempo real</span></li>
+            <li><span>Alerta temprana antes de un evento crítico</span></li>
+            <li><span>Útil en edificaciones, bodegas, obras y terrenos inestables</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-imgs">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D5rCbAkqDoVVVjxggGYl21CBgs5" alt="Juego de memoria tipo Simón con LEDs y botones">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BmBubQwmDopECJx4GYilvW9Qg6d" alt="Juego de laberinto con sensor de inclinación y acelerómetro">
+        </div>
+        <div class="proj-body">
+          <span class="tag tag-pink">Entretenimiento · Educación</span>
+          <h3>Juegos de memoria y laberintos electrónicos</h3>
+          <p>Dos sistemas lúdicos construidos con placas programables: un juego de memoria estilo Simón y un laberinto electrónico controlado por inclinación.</p>
+          <ul>
+            <li><span>Simón digital: secuencias de LEDs y botones que el jugador debe repetir</span></li>
+            <li><span>Laberinto con sensor de inclinación (acelerómetro): la bola se mueve al inclinar la placa</span></li>
+            <li><span>Ideales para escuelas, talleres de robótica y espacios de juego</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-imgs single">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DgLebihDsovn8Kx49irlUZH6gk0" alt="Cámara ESP32 de seguridad con detección de personas y notificaciones">
+        </div>
+        <div class="proj-body">
+          <span class="tag tag-violet">Seguridad · ESP32-CAM</span>
+          <h3>Sistemas de seguridad con cámaras ESP32</h3>
+          <p>Cámaras basadas en ESP32 que capturan fotografías, detectan personas en cuadro y envían la notificación correspondiente a los clientes.</p>
+          <ul>
+            <li><span>Guardado de capturas de pantalla automáticas</span></li>
+            <li><span>Detección de personas y aviso al instante</span></li>
+            <li><span>Monitoreo remoto por WiFi y visión nocturna</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ESP32-CAM vehicle ===== -->
+<section id="camara" class="camara">
+  <div class="wrap">
+    <span class="sec-tag">Visor en vivo</span>
+    <h2 class="sec-title" style="color:#fff">Cámara ESP32-CAM del vehículo</h2>
+    <p class="sec-lead">Conecta el visor al servidor de tu cámara ESP32-CAM instalada en el automóvil para ver la transmisión en vivo desde esta página. Escribe la dirección IP que muestra el monitor serial de la placa y pulsa Conectar.</p>
+
+    <div class="cam-grid">
+      <div class="cam-side">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M9lSb57cQo1u6Mxq6ZplemsLgEd" alt="Módulo ESP32-CAM instalado dentro del automóvil">
+        <h3>¿Cómo se instala en el coche?</h3>
+        <ul class="cam-notas">
+          <li><span><b>1.</b> Módulo ESP32-CAM con antena WiFi alimentado por el puerto del vehículo.</span></li>
+          <li><span><b>2.</b> Se monta frente al parabrisas o trasero según el punto de vista requerido.</span></li>
+          <li><span><b>3.</b> Transmite video por la red WiFi local y puede guardar capturas ante movimiento.</span></li>
+          <li><span><b>4.</b> En este visor se captura la dirección del servidor y se muestra el flujo MJPEG.</span></li>
+        </ul>
+        <div class="mixed-note" id="mixedNote">
+          <b>Nota de seguridad del navegador:</b> esta página se carga por HTTPS; si la cámara responde por HTTP (red local), el navegador puede bloquear el flujo por mixed content. Para ver la cámara, abre la página desde la misma red WiFi en HTTP, o solicítanos la app local de monitoreo.
+        </div>
+      </div>
+
+      <div class="cam-panel">
+        <div class="cam-controls">
+          <div class="field">
+            <label for="camUrl">Dirección del servidor ESP32-CAM (IP o URL completa)</label>
+            <input id="camUrl" type="text" placeholder="Ejemplo: 192.168.1.40  o  http://192.168.1.40/stream" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="camPath">Tipo de salida</label>
+            <select id="camPath">
+              <option value="/stream">Video en vivo (/stream)</option>
+              <option value="/capture">Fotografía (/capture)</option>
+            </select>
+          </div>
+        </div>
+        <div class="cam-buttons">
+          <button class="btn btn-primary" id="btnConnect"><span>Conectar</span></button>
+          <button class="btn btn-ghost" id="btnDisconnect" style="display:inline-flex"><span>Desconectar</span></button>
+          <button class="btn btn-outline" id="btnSnapshot" style="color:#0B2447"><span>📸 Abrir captura /capture</span></button>
+          <span class="status off" id="camStatus"><span class="dot"></span><span id="camStatusText">Desconectado</span></span>
+        </div>
+        <div class="cam-viewer">
+          <img id="camStream" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Transmisión de la cámara ESP32-CAM del vehículo">
+          <div class="cam-overlay" id="camOverlay">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M9lSb57cQo1u6Mxq6ZplemsLgEd" alt="">
+            <div class="ov-text">
+              <b>Sin señal de la cámara</b>
+              <span>Escribe la IP de tu ESP32-CAM y pulsa Conectar para ver el video del automóvil.</span>
+            </div>
+          </div>
+        </div>
+        <ul class="cam-notas">
+          <li><span>• La cámara y este dispositivo deben estar en la <b>misma red WiFi</b>.</span></li>
+          <li><span>• La IP se obtiene desde el monitor serial al encender la ESP32-CAM.</span></li>
+          <li><span>• Si el estado queda en “Sin señal”, revisa alimentación, WiFi y que el firmware tenga el servidor de streams activado.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contacto">
+  <div class="wrap">
+    <span class="sec-tag">Contacto</span>
+    <h2 class="sec-title">Solicita tu cotización sin compromiso</h2>
+    <p class="sec-lead">Cuéntanos qué quieres automatizar: una fuga de agua, una alarma de vibración, un juego interactivo o una cámara para tu casa, negocio o vehículo. Te contactamos con opciones y costo estimado.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-box reveal">
+          <h3>¿Qué necesitamos saber de tu proyecto?</h3>
+          <p>Tipo de espacio (casa, oficina, local, vehículo), problema o tarea a automatizar, número de sensores aproximado y si requieres notificaciones por Telegram o app. Con eso preparamos la propuesta.</p>
+        </div>
+        <div class="info-box reveal">
+          <h3>Proceso de trabajo</h3>
+          <p>1) Evaluación del sitio · 2) Propuesta con placas y sensores · 3) Instalación y programación · 4) Pruebas y capacitación · 5) Soporte posterior.</p>
+        </div>
+        <div class="info-box reveal">
+          <h3>Entregables incluidos</h3>
+          <p>Diagrama del sistema, lista de componentes, código configurado, instrucciones de uso y contacto directo para ajustes.</p>
+        </div>
+      </div>
+
+      <form class="contact reveal" id="contactForm" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="fName">Nombre completo *</label>
+            <input id="fName" type="text" required placeholder="Tu nombre">
+          </div>
+          <div>
+            <label for="fPhone">Teléfono / WhatsApp</label>
+            <input id="fPhone" type="tel" placeholder="55 0000 0000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="fEmail">Correo electrónico *</label>
+            <input id="fEmail" type="email" required placeholder="tucorreo@ejemplo.com">
+          </div>
+          <div>
+            <label for="fType">Tipo de proyecto *</label>
+            <select id="fType" required>
+              <option value="">Selecciona una opción</option>
+              <option>Hogar / Casa inteligente</option>
+              <option>Negocio / Empresa / Oficina</option>
+              <option>Entretenimiento / Juego interactivo</option>
+              <option>Seguridad con cámaras ESP32</option>
+              <option>Cámara para vehículo (ESP32-CAM)</option>
+              <option>Monitoreo de vibración / Estructura</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="fMsg">Describe tu necesidad *</label>
+          <textarea id="fMsg" required placeholder="Ejemplo: quiero sensores en el sótano para avisar por Telegram cuando haya fuga de agua, y una cámara en la entrada del negocio."></textarea>
+        </div>
+        <div class="form-success" id="formSuccess">
+          ✅ ¡Gracias por tu mensaje! Abrimos tu correo con la información lista para enviarla a nuestro equipo; también te guardamos el registro del proyecto. Si no recibes respuesta en 24 h, escríbenos por WhatsApp.
+        </div>
+        <button class="btn btn-primary" type="submit" style="align-self:flex-start"><span>Enviar solicitud de cotización</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O9drb8kg9ottO6xyFiol5PPQgAe" alt="Modelo Cero">
+          <div>
+            <b style="color:#fff;font-family:'Sora',sans-serif">MODELO CERO</b>
+            <div style="font-size:.72rem;letter-spacing:.18em;color:var(--cyan-soft);text-transform:uppercase">AI Innovation Hub</div>
+          </div>
+        </div>
+        <p style="font-size:.9rem;max-width:380px">Diseño e instalación de sistemas con placas electrónicas y sensores para automatización del hogar, negocios, entretenimiento y seguridad vehicular.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#sectores">Aplicaciones</a></li>
+          <li><a href="#proyectos">Proyectos realizados</a></li>
+          <li><a href="#camara">Cámara ESP32-CAM</a></li>
+          <li><a href="#contacto">Cotización</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Soluciones</h4>
+        <ul>
+          <li><a href="#proyectos">Fugas de agua · Telegram</a></li>
+          <li><a href="#proyectos">Vibración estructural</a></li>
+          <li><a href="#proyectos">Juegos Simón y laberintos</a></li>
+          <li><a href="#proyectos">Cámaras de seguridad ESP32</a></li>
+          <li><a href="#camara">Cámara vehicular en vivo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Modelo Cero · AI Innovation Hub. Todos los derechos reservados.</span>
+      <span>Placas · Sensores · Automatización · IoT</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ========== Configuración: cambia este correo por el de tu equipo ========== */
+const MAILTO_ADDRESS = "natalymarquezhernandez@gmail.com";
+
+/* ========== Menú móvil ========== */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ========== Animación de aparición ========== */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* Respaldo: si algo queda fuera de vista del observador, se muestra igual tras 1.6 s */
+setTimeout(() => document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible')), 1600);
+
+/* ========== Visor ESP32-CAM ========== */
+const camUrl = document.getElementById('camUrl');
+const camPath = document.getElementById('camPath');
+const TRANSPARENT = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+const camStream = document.getElementById('camStream');
+camStream.src = TRANSPARENT;
+const camOverlay = document.getElementById('camOverlay');
+const camStatus = document.getElementById('camStatus');
+const camStatusText = document.getElementById('camStatusText');
+const btnConnect = document.getElementById('btnConnect');
+const btnDisconnect = document.getElementById('btnDisconnect');
+const btnSnapshot = document.getElementById('btnSnapshot');
+const mixedNote = document.getElementById('mixedNote');
+let camTimer = null;
+let camBaseOrigin = null;
+
+if (location.protocol === 'https:') mixedNote.classList.add('show');
+
+function setStatus(kind, text){
+  camStatus.className = 'status ' + kind;
+  camStatusText.textContent = text;
+}
+function buildStreamUrl(){
+  let v = camUrl.value.trim();
+  if (!v) return { error: "Escribe la IP o la URL del servidor de la ESP32-CAM." };
+  if (!/^https?:\/\//i.test(v)) v = "http://" + v;
+  let u;
+  try { u = new URL(v); } catch { return { error: "La dirección no es válida. Revisa el formato (ej: 192.168.1.40)." }; }
+  const pathMode = camPath.value;
+  if (u.pathname === '/' || u.pathname === '') u.pathname = pathMode;
+  camBaseOrigin = u.origin;
+  return { url: u.toString() };
+}
+btnConnect.addEventListener('click', () => {
+  const r = buildStreamUrl();
+  if (r.error) { setStatus('error', r.error); return; }
+  setStatus('connecting', 'Conectando…');
+  camOverlay.style.display = 'none';
+  camStream.src = r.url;
+  clearTimeout(camTimer);
+  camTimer = setTimeout(() => {
+    if (camStatus.classList.contains('connecting')) setStatus('error', 'Sin señal: no responde la cámara');
+  }, 10000);
+});
+camStream.addEventListener('load', () => {
+  clearTimeout(camTimer);
+  const src = camStream.getAttribute('src') || '';
+  if (src.startsWith('http')) setStatus('online', 'En línea — transmisión activa');
+});
+camStream.addEventListener('error', () => {
+  clearTimeout(camTimer);
+  if (camStream.getAttribute('src') && camStream.getAttribute('src') !== TRANSPARENT) {
+    setStatus('error', 'Sin señal: revisa IP, WiFi o alimentación');
+    camOverlay.style.display = 'flex';
+  }
+});
+btnDisconnect.addEventListener('click', () => {
+  clearTimeout(camTimer);
+  camStream.src = TRANSPARENT;
+  camOverlay.style.display = 'flex';
+  setStatus('off', 'Desconectado');
+});
+btnSnapshot.addEventListener('click', () => {
+  if (!camBaseOrigin) { setStatus('error', 'Conecta primero para ubicar la cámara'); return; }
+  window.open(camBaseOrigin + '/capture', '_blank');
+});
+
+/* ========== Formulario de contacto ========== */
+const form = document.getElementById('contactForm');
+const successBox = document.getElementById('formSuccess');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById('fName').value.trim();
+  const correo = document.getElementById('fEmail').value.trim();
+  const tipo = document.getElementById('fType').value;
+  const mensaje = document.getElementById('fMsg').value.trim();
+  const telefono = document.getElementById('fPhone').value.trim();
+  if (!nombre || !correo || !tipo || !mensaje) {
+    successBox.classList.remove('show');
+    alert('Completa los campos obligatorios: nombre, correo, tipo de proyecto y descripción.');
+    return;
+  }
+  const body = [
+    'Nueva solicitud de cotización — Modelo Cero',
+    'Nombre: ' + nombre,
+    'Correo: ' + correo,
+    'Teléfono: ' + (telefono || 'No proporcionado'),
+    'Tipo de proyecto: ' + tipo,
+    '',
+    'Descripción:',
+    mensaje
+  ].join('\n');
+  const mailto = 'mailto:' + MAILTO_ADDRESS + '?subject=' + encodeURIComponent('Cotización — ' + tipo + ' — ' + nombre) + '&body=' + encodeURIComponent(body);
+  /* Registro local del intento (el sitio estático no envía correo por sí solo) */
+  try {
+    const log = JSON.parse(localStorage.getItem('modelocero-leads') || '[]');
+    log.push({ nombre, correo, telefono, tipo, mensaje, fecha: new Date().toISOString() });
+    localStorage.setItem('modelocero-leads', JSON.stringify(log));
+  } catch (_) {}
+  window.location.href = mailto;
+  successBox.classList.add('show');
+  form.reset();
+  successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>
